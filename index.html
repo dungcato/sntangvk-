@@ -52,6 +52,8 @@
         inset: 0;
         pointer-events: none;
         z-index: 9998;
+        /* Giúp tối ưu render trên mobile */
+        transform: translateZ(0);
       }
 
       /* ===== PAGES ===== */
@@ -63,7 +65,7 @@
         align-items: center;
         position: fixed;
         inset: 0;
-        transition: opacity 1.2s ease;
+        transition: opacity 1s ease;
         overflow: hidden;
       }
       .page-hidden {
@@ -87,12 +89,14 @@
         position: absolute;
         inset: 0;
         overflow: hidden;
+        transform: translateZ(0);
       }
       .star {
         position: absolute;
         border-radius: 50%;
         background: #fff;
         animation: twinkle var(--dur, 2s) ease-in-out infinite var(--delay, 0s);
+        will-change: opacity, transform;
       }
       @keyframes twinkle {
         0%,
@@ -125,8 +129,10 @@
         color: var(--pink-light);
         letter-spacing: 1px;
         margin-bottom: clamp(14px, 3vw, 24px);
-        backdrop-filter: blur(8px);
+        backdrop-filter: blur(4px); /* Giảm blur để mượt hơn */
+        -webkit-backdrop-filter: blur(4px);
         animation: floatY 3s ease-in-out infinite;
+        will-change: transform;
       }
       .intro-title {
         font-family: "Dancing Script", cursive;
@@ -159,12 +165,13 @@
         font-size: clamp(4.5em, 16vw, 8.5em);
         display: block;
         animation: shakeGift 2.5s ease-in-out infinite;
-        filter: drop-shadow(0 0 35px rgba(255, 71, 142, 0.8));
-        transition: transform 0.25s;
+        filter: drop-shadow(0 0 25px rgba(255, 71, 142, 0.6));
+        transition: transform 0.2s;
+        will-change: transform;
       }
       .gift-wrap:hover .gift-emoji,
       .gift-wrap:active .gift-emoji {
-        transform: scale(1.2) rotate(15deg);
+        transform: scale(1.15) rotate(15deg);
       }
       @keyframes shakeGift {
         0%,
@@ -200,6 +207,7 @@
         animation: pulse 2s ease-in-out infinite;
         margin-top: 15px;
         font-weight: 600;
+        will-change: transform, opacity;
       }
       @keyframes pulse {
         0%,
@@ -208,8 +216,8 @@
           opacity: 1;
         }
         50% {
-          transform: scale(1.08);
-          opacity: 0.75;
+          transform: scale(1.05);
+          opacity: 0.8;
         }
       }
 
@@ -234,6 +242,7 @@
         display: block;
         margin-bottom: 14px;
         animation: hb 0.85s ease-in-out infinite;
+        will-change: transform;
       }
       @keyframes hb {
         0%,
@@ -241,14 +250,14 @@
           transform: scale(1);
         }
         50% {
-          transform: scale(1.3);
+          transform: scale(1.25);
         }
       }
       .load-title {
         font-size: clamp(1.1em, 3.5vw, 1.7em);
         font-weight: 700;
         margin-bottom: 22px;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
       }
       .load-bar {
         width: min(80%, 320px);
@@ -257,8 +266,6 @@
         border-radius: 10px;
         margin: 0 auto 12px;
         overflow: hidden;
-        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5),
-          0 0 18px rgba(255, 255, 255, 0.22);
       }
       .load-fill {
         height: 100%;
@@ -268,11 +275,7 @@
         border-radius: 10px;
         animation: barShine 1.5s linear infinite;
         transition: width 0.04s linear;
-      }
-      @keyframes barShine {
-        to {
-          background-position: 200% center;
-        }
+        will-change: width;
       }
       .load-sub {
         font-size: clamp(0.82em, 2vw, 0.98em);
@@ -300,15 +303,16 @@
         font-weight: 700;
         margin-bottom: 16px;
         color: var(--gold);
-        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
       }
       .count-num {
         font-size: clamp(6em, 24vw, 12em);
         font-weight: 900;
         line-height: 1;
         color: #fff;
-        text-shadow: 0 0 50px rgba(255, 255, 255, 0.8), 0 0 20px var(--pink);
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 15px var(--pink);
         animation: countPop 1s ease-in-out infinite;
+        will-change: transform;
       }
       @keyframes countPop {
         0%,
@@ -316,7 +320,7 @@
           transform: scale(1);
         }
         50% {
-          transform: scale(1.15) rotate(5deg);
+          transform: scale(1.1) rotate(4deg);
         }
       }
 
@@ -356,7 +360,7 @@
         text-align: center;
         color: var(--text);
         margin: clamp(36px, 6vw, 64px) 0 clamp(18px, 3.5vw, 30px);
-        text-shadow: 0 0 30px rgba(255, 71, 142, 0.6);
+        text-shadow: 0 0 20px rgba(255, 71, 142, 0.5);
         background: linear-gradient(90deg, #fff, var(--pink-light));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -365,7 +369,7 @@
         display: block;
         font-size: 1.35em;
         margin-bottom: 8px;
-        -webkit-text-fill-color: initial; /* Keep emoji color */
+        -webkit-text-fill-color: initial;
       }
       .divider {
         display: flex;
@@ -404,10 +408,8 @@
         font-size: clamp(0.85em, 2vw, 1.05em);
         color: #fff;
         font-weight: 700;
-        letter-spacing: 1px;
         margin-bottom: 20px;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 0 20px rgba(255, 71, 142, 0.3);
+        box-shadow: 0 0 15px rgba(255, 71, 142, 0.2);
       }
       .hero-title {
         font-size: clamp(2em, 7.5vw, 4em);
@@ -441,7 +443,7 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         animation: shimmer 3s linear infinite;
-        filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.4));
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.3));
         line-height: 1.1;
         padding-bottom: 10px;
       }
@@ -451,7 +453,7 @@
         font-weight: 900;
         letter-spacing: 6px;
         margin: 15px 0 20px;
-        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
       }
       .hero-jp {
         display: inline-block;
@@ -462,24 +464,11 @@
         font-size: clamp(0.9em, 2.5vw, 1.15em);
         line-height: 1.65;
         color: var(--text);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
       }
       .highlight-text {
         color: var(--pink-light);
         font-weight: bold;
-        animation: pulseText 2s infinite;
-      }
-      @keyframes pulseText {
-        0%,
-        100% {
-          opacity: 1;
-          text-shadow: 0 0 10px var(--pink);
-        }
-        50% {
-          opacity: 0.7;
-          text-shadow: none;
-        }
       }
 
       /* ---- GALLERY ---- */
@@ -497,13 +486,12 @@
         background: linear-gradient(var(--bg), var(--bg)) padding-box,
           linear-gradient(135deg, var(--pink), var(--gold), var(--purple))
             border-box;
-        box-shadow: 0 10px 40px rgba(181, 84, 255, 0.2),
-          0 0 0 2px rgba(255, 110, 180, 0.1);
+        box-shadow: 0 8px 25px rgba(181, 84, 255, 0.15);
         cursor: pointer;
-        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-          box-shadow 0.4s;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         animation: floatCard 4s ease-in-out infinite;
         position: relative;
+        will-change: transform;
       }
       .photo-card:nth-child(2) {
         animation-delay: 0.7s;
@@ -513,8 +501,7 @@
       }
       .photo-card:hover,
       .photo-card:active {
-        transform: scale(1.08) translateY(-10px) rotate(3deg) !important;
-        box-shadow: 0 20px 50px rgba(255, 71, 142, 0.4), 0 0 20px var(--gold);
+        transform: scale(1.05) translateY(-5px) rotate(2deg) !important;
         z-index: 10;
       }
       @keyframes floatCard {
@@ -523,7 +510,7 @@
           transform: translateY(0);
         }
         50% {
-          transform: translateY(-12px);
+          transform: translateY(-8px);
         }
       }
       .photo-placeholder {
@@ -541,17 +528,16 @@
       }
       .photo-placeholder .ph-icon {
         font-size: clamp(2.5em, 6vw, 4em);
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
       }
       .photo-card img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.5s;
+        transition: transform 0.4s;
       }
       .photo-card:hover img {
-        transform: scale(1.1);
+        transform: scale(1.05);
       }
 
       /* ---- LETTER ---- */
@@ -560,35 +546,22 @@
         background: rgba(20, 0, 30, 0.6);
         border: 2px solid var(--border);
         border-radius: clamp(16px, 3vw, 30px);
-        padding: clamp(40px, 6vw, 60px) clamp(25px, 5vw, 55px)
-          clamp(30px, 5vw, 45px);
+        padding: clamp(35px, 6vw, 50px) clamp(20px, 5vw, 45px);
         margin: clamp(20px, 3.5vw, 35px) auto;
         max-width: 800px;
         cursor: pointer;
         overflow: hidden;
-        backdrop-filter: blur(15px);
-        box-shadow: 0 25px 70px rgba(181, 84, 255, 0.15),
-          inset 0 2px 20px rgba(255, 71, 142, 0.1);
-        animation: letterReveal 1.2s ease-out both;
-      }
-      @keyframes letterReveal {
-        from {
-          transform: perspective(800px) rotateX(60deg) translateY(50px);
-          opacity: 0;
-        }
-        to {
-          transform: perspective(800px) rotateX(0deg) translateY(0);
-          opacity: 1;
-        }
+        backdrop-filter: blur(8px); /* Giảm blur */
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 15px 40px rgba(181, 84, 255, 0.1);
       }
       .letter-box::before {
         content: "💌";
         position: absolute;
-        top: -25px;
+        top: -20px;
         left: 50%;
         transform: translateX(-50%);
-        font-size: clamp(2.2em, 5vw, 3em);
-        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+        font-size: clamp(2em, 5vw, 2.8em);
         animation: floatY 3s infinite;
       }
       .letter-shine {
@@ -600,10 +573,10 @@
         background: linear-gradient(
           90deg,
           transparent,
-          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.08),
           transparent
         );
-        animation: lshine 4s linear infinite;
+        animation: lshine 5s linear infinite;
         pointer-events: none;
       }
       @keyframes lshine {
@@ -647,7 +620,6 @@
         color: var(--pink);
         opacity: 0;
         transition: opacity 1.5s;
-        text-shadow: 0 0 10px rgba(255, 71, 142, 0.4);
       }
 
       /* ---- WISHES ---- */
@@ -666,52 +638,32 @@
         border: 1px solid var(--border);
         border-radius: clamp(15px, 2.5vw, 22px);
         padding: clamp(20px, 3vw, 30px) clamp(16px, 2.5vw, 24px);
-        backdrop-filter: blur(10px);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        animation: slideUp 0.7s ease-out both;
+        transition: transform 0.3s;
         position: relative;
         overflow: hidden;
         text-align: left;
       }
       .wish-card:nth-child(1) {
-        animation-delay: 0.1s;
         border-top: 3px solid #ff478e;
       }
       .wish-card:nth-child(2) {
-        animation-delay: 0.2s;
         border-top: 3px solid #ffd700;
       }
       .wish-card:nth-child(3) {
-        animation-delay: 0.3s;
         border-top: 3px solid #b554ff;
       }
       .wish-card:nth-child(4) {
-        animation-delay: 0.4s;
         border-top: 3px solid #00f5d4;
       }
       .wish-card:nth-child(5) {
-        animation-delay: 0.5s;
         border-top: 3px solid #ff9ed2;
       }
       .wish-card:nth-child(6) {
-        animation-delay: 0.6s;
         border-top: 3px solid #fee440;
       }
 
-      @keyframes slideUp {
-        from {
-          transform: translateY(40px);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
       .wish-card:hover {
-        transform: translateY(-10px) scale(1.03);
-        box-shadow: 0 20px 50px rgba(181, 84, 255, 0.25),
-          inset 0 0 20px rgba(255, 255, 255, 0.05);
+        transform: translateY(-6px);
         background: rgba(255, 255, 255, 0.08);
       }
       .wish-card::after {
@@ -732,14 +684,12 @@
         font-size: clamp(2em, 4.5vw, 2.8em);
         display: block;
         margin-bottom: 12px;
-        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
       }
       .wish-card h4 {
         font-size: clamp(0.9em, 2vw, 1.1em);
         font-weight: 800;
         color: #fff;
         margin-bottom: 8px;
-        text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
       }
       .wish-card p {
         font-size: clamp(0.8em, 1.7vw, 0.95em);
@@ -762,20 +712,21 @@
         display: inline-block;
         cursor: pointer;
         animation: cakeFloat 3s ease-in-out infinite;
-        filter: drop-shadow(0 0 40px rgba(255, 71, 142, 0.6));
-        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        filter: drop-shadow(0 0 20px rgba(255, 71, 142, 0.4));
+        transition: transform 0.2s;
+        will-change: transform;
       }
       .cake-emoji:hover,
       .cake-emoji:active {
-        transform: scale(1.15) rotate(5deg) translateY(-10px);
+        transform: scale(1.1) rotate(5deg) translateY(-5px);
       }
       @keyframes cakeFloat {
         0%,
         100% {
-          transform: translateY(0) scale(1);
+          transform: translateY(0);
         }
         50% {
-          transform: translateY(-20px) scale(1.05);
+          transform: translateY(-15px);
         }
       }
       .cake-msg {
@@ -784,14 +735,13 @@
         font-weight: bold;
         margin-top: 20px;
         min-height: 2em;
-        text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
       }
 
       /* ---- BUTTONS ---- */
       .btn-row {
         display: flex;
         flex-wrap: wrap;
-        gap: clamp(15px, 2.5vw, 25px);
+        gap: clamp(10px, 2.5vw, 20px);
         justify-content: center;
         margin-bottom: clamp(30px, 5vw, 60px);
       }
@@ -799,8 +749,8 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: clamp(12px, 2.5vw, 18px) clamp(25px, 4vw, 45px);
-        font-size: clamp(0.9em, 2.2vw, 1.15em);
+        padding: clamp(12px, 2.5vw, 16px) clamp(20px, 4vw, 35px);
+        font-size: clamp(0.9em, 2.2vw, 1.05em);
         font-family: "Nunito", sans-serif;
         font-weight: 800;
         border: none;
@@ -809,25 +759,16 @@
         color: #fff;
         position: relative;
         overflow: hidden;
-        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        transition: transform 0.2s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         min-width: clamp(130px, 25vw, 170px);
         justify-content: center;
         text-transform: uppercase;
         letter-spacing: 1px;
-      }
-      .fx-btn:hover {
-        transform: translateY(-6px) scale(1.05);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        will-change: transform;
       }
       .fx-btn:active {
         transform: scale(0.95);
-      }
-      .fx-btn::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(rgba(255, 255, 255, 0.2), transparent);
       }
       .btn-hearts {
         background: linear-gradient(135deg, #ff478e, #ff9ed2);
@@ -846,33 +787,16 @@
       .final-card {
         background: linear-gradient(
           145deg,
-          rgba(255, 255, 255, 0.1),
-          rgba(0, 0, 0, 0.4)
+          rgba(255, 255, 255, 0.08),
+          rgba(0, 0, 0, 0.3)
         );
-        border: 2px solid rgba(255, 155, 220, 0.3);
+        border: 2px solid rgba(255, 155, 220, 0.2);
         border-radius: clamp(20px, 4vw, 40px);
-        padding: clamp(40px, 6vw, 70px) clamp(25px, 5vw, 60px);
+        padding: clamp(30px, 6vw, 60px) clamp(20px, 5vw, 40px);
         text-align: center;
-        backdrop-filter: blur(20px);
-        box-shadow: 0 30px 80px rgba(181, 84, 255, 0.2),
-          0 0 80px rgba(255, 71, 142, 0.1);
-        animation: finalGlow 4s ease-in-out infinite;
         margin-top: clamp(30px, 5vw, 60px);
         position: relative;
         overflow: hidden;
-      }
-      @keyframes finalGlow {
-        0%,
-        100% {
-          box-shadow: 0 30px 80px rgba(181, 84, 255, 0.2),
-            0 0 40px rgba(255, 71, 142, 0.2);
-          border-color: rgba(255, 155, 220, 0.3);
-        }
-        50% {
-          box-shadow: 0 30px 100px rgba(181, 84, 255, 0.4),
-            0 0 80px rgba(255, 71, 142, 0.4);
-          border-color: rgba(255, 155, 220, 0.8);
-        }
       }
       .final-card::before {
         content: "🎂";
@@ -888,7 +812,6 @@
         display: block;
         margin-bottom: 20px;
         animation: hb 0.9s ease-in-out infinite;
-        filter: drop-shadow(0 0 20px rgba(255, 71, 142, 0.8));
       }
       .final-msg {
         font-family: "Dancing Script", cursive;
@@ -908,55 +831,29 @@
       .final-sub {
         font-size: clamp(0.9em, 2.2vw, 1.15em);
         color: var(--dim);
-        line-height: 1.9;
+        line-height: 1.8;
         font-weight: 600;
       }
       .final-jp {
         display: inline-block;
         margin-top: 25px;
-        background: rgba(255, 71, 142, 0.2);
+        background: rgba(255, 71, 142, 0.15);
         border: 1px solid var(--pink);
         border-radius: 50px;
         padding: 10px 28px;
         font-size: clamp(0.85em, 2vw, 1em);
         color: #fff;
         font-weight: bold;
-        letter-spacing: 2px;
-        box-shadow: 0 0 15px rgba(255, 71, 142, 0.4);
+        letter-spacing: 1px;
       }
 
-      /* ===== PARTICLES ===== */
-      .firework-p {
-        position: fixed;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-      }
-      .heart-p {
+      /* ===== PARTICLES TỐI ƯU BẰNG CSS TRANSFORM ===== */
+      .particle-base {
         position: fixed;
         pointer-events: none;
         z-index: 9999;
-        animation: floatHeart 4.5s ease-in forwards;
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
-      }
-      @keyframes floatHeart {
-        0% {
-          transform: translateY(0) scale(0.5) rotate(0deg);
-          opacity: 0;
-        }
-        10% {
-          opacity: 1;
-          transform: translateY(-10vh) scale(1.2) rotate(15deg);
-        }
-        100% {
-          transform: translateY(-110vh) scale(1) rotate(360deg);
-          opacity: 0;
-        }
-      }
-      .confetti-p {
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
+        /* Ép phần cứng xử lý, tránh tính toán bằng CPU */
+        will-change: transform, opacity;
       }
 
       /* ===== RESPONSIVE ===== */
@@ -968,24 +865,25 @@
       @media (max-width: 560px) {
         .gallery {
           grid-template-columns: 1fr;
-          gap: 20px;
+          gap: 15px;
         }
         .photo-card {
           aspect-ratio: 4/3;
         }
         .wishes-grid {
           grid-template-columns: 1fr;
+          gap: 12px;
         }
         .btn-row {
           flex-direction: column;
           align-items: center;
         }
         .fx-btn {
-          width: min(85%, 300px);
+          width: min(90%, 300px);
         }
         .letter-box {
           margin: 15px 0;
-          padding: 40px 20px 30px;
+          padding: 30px 15px 25px;
         }
       }
       @media (min-width: 1100px) {
@@ -999,12 +897,8 @@
   <body>
     <canvas id="sakuraCanvas"></canvas>
 
-    <!-- 🎵 AUDIO — THAY LINK NHẠC TẠI ĐÂY NẾU MUỐN (Có thể bỏ trống, sẽ dùng config trong JS) -->
     <audio id="bgMusic" loop>
-      <source
-        src="https://cdn.pixabay.com/audio/2022/11/08/audio_6fb26d246c.mp3"
-        type="audio/mp3"
-      />
+      <source src="mp3happy.mp3" type="audio/mp3" />
     </audio>
 
     <!-- ===================== PAGE 1 ===================== -->
@@ -1060,9 +954,10 @@
                 margin-top: 5px;
                 display: block;
               "
-              >Chào mừng bạn a à mà (vk tương lai) đến với thế giới của sự
-              trưởng thành (chắc vậy) 😆</span
             >
+              Chào mừng bạn a à mà (vk tương lai) đến với thế giới của sự trưởng
+              thành (chắc vậy) 😆
+            </span>
           </div>
         </div>
 
@@ -1073,7 +968,6 @@
           <span class="icon">📸</span>Chiêm Ngưỡng Nhan Sắc
         </h2>
         <div class="gallery">
-          <!-- ↓ HỆ THỐNG SẼ TỰ ĐỘNG THÊM ẢNH TỪ PHẦN CẤU HÌNH BÊN DƯỚI ↓ -->
           <div class="photo-card" onclick="photoClick(this)">
             <div class="photo-placeholder">
               <span class="ph-icon">👩‍⚕️</span>[Ảnh Thúy Hiền 1]
@@ -1095,7 +989,7 @@
 
         <!-- LETTER -->
         <h2 class="sec-title">
-          <span class="icon">💌</span>Mật Thư Gửi bạn Xã
+          <span class="icon">💌</span>Mật Thư Gửi Bạn Xã
         </h2>
         <div class="letter-box" onclick="startTyping()">
           <div class="letter-shine"></div>
@@ -1158,7 +1052,7 @@
             <span class="wish-icon">✨</span>
             <h4>Luôn tỏa sáng</h4>
             <p>
-              Dù có mệt mỏi hay áp lực, mong nụ cười vẫn luôn nở trên môi. bạn
+              Dù có mệt mỏi hay áp lực, mong nụ cười vẫn luôn nở trên môi. Bạn
               luôn là phiên bản tuyệt vời nhất đó!
             </p>
           </div>
@@ -1180,13 +1074,13 @@
         <!-- BUTTONS -->
         <h2 class="sec-title"><span class="icon">🎊</span>Quẩy Lên Nào!</h2>
         <div class="btn-row">
-          <button class="fx-btn btn-hearts" onclick="spawnHearts(40)">
+          <button class="fx-btn btn-hearts" onclick="spawnHearts(true)">
             💖 Bắn Tim Mù Mắt
           </button>
-          <button class="fx-btn btn-confetti" onclick="confettiBlast()">
+          <button class="fx-btn btn-confetti" onclick="confettiBlast(true)">
             🎉 Tung Hoa Chíu Chíu
           </button>
-          <button class="fx-btn btn-firework" onclick="launchFireworks()">
+          <button class="fx-btn btn-firework" onclick="launchFireworks(true)">
             🎆 Đốt Pháo Ăn Mừng
           </button>
         </div>
@@ -1214,20 +1108,20 @@
 
     <script>
       /* ============================
-         ⚙️ CONFIG — CẤU HÌNH ẢNH & NHẠC Ở ĐÂY
+         ⚙️ TỐI ƯU HOÁ: KIỂM TRA MOBILE ĐỂ CHỐNG LAG
          ============================ */
+      const isMobile = window.innerWidth <= 768; // Nhận diện điện thoại
 
-      // 🎵 Link nhạc nền (để trống "" nếu muốn dùng thẻ <audio> HTML bên trên)
+      // 🎵 Link nhạc nền
       const MUSIC_URL = "mp3happy.mp3";
 
-      // 🖼️ Link 3 bức ảnh của Thúy Hiền (Dán link URL hoặc tên file ảnh vào giữa cặp ngoặc kép)
+      // 🖼️ Link 3 bức ảnh của Thúy Hiền
       const IMAGES = [
-        "ảnh 1.jpg", // ← Dán link ảnh 1 vào đây (ví dụ: "anh1.jpg" hoặc "https://...")
+        "ảnh 1.jpg", // ← Dán link ảnh 1 vào đây
         "ảnh 2.jpg", // ← Dán link ảnh 2 vào đây
         "ảnh 3.jpg", // ← Dán link ảnh 3 vào đây
       ];
 
-      // 💌 Nội dung bức thư siêu dài
       const LETTER = `Gửi Thúy Hiền (hay còn gọi là 'vk tương lai' của a), 😆
 
 Hôm nay là 24/02 — một ngày cực kỳ đặc biệt vì đó là lúc thế giới này có thêm một cô gái siêu đáng yêu ra đời! 🌸
@@ -1236,12 +1130,11 @@ Chúc mừng sinh nhật cô sinh viên trường Y xinh đẹp nhất hệ mặ
 
 Bình thường nhìn mặt bạn hướng nội, hiền lành, mỏng manh dễ vỡ thế thôi, chứ hở ra là chửi thề như hát hay... Nhưng mà công nhận một điều, bạn chửi nghe cũng cute phết, nên a tha thứ hết! 😂 
 
-a biết học Y cực kỳ vất vả, thức khuya dậy sớm, đi trực bệnh viện cày cuốc ngày đêm. Nhưng a tin chắc chắn rằng, với sự cố gắng của bạn, sau này bạn sẽ trở thành một bác sĩ siêu giỏi, có tâm và có tầm! 🩺💉
+A biết học Y cực kỳ vất vả, thức khuya dậy sớm, đi trực bệnh viện cày cuốc ngày đêm. Nhưng a tin chắc chắn rằng, với sự cố gắng của bạn, sau này bạn sẽ trở thành một bác sĩ siêu giỏi, có tâm và có tầm! 🩺💉
 
 Tuổi 21 mong bạn bớt bớt stress lại, học hành thuận lợi, thi qua môn vèo vèo toàn A+. Quan trọng nhất là lúc nào cũng giữ được nụ cười tỏa nắng nhé. Nhớ giữ gìn sức khỏe cho thật tốt để còn lo cho tương lai của chúng ta nữa chứ haha! 💍
 
 Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đẹp, bình an và hạnh phúc nhé Hồ Thị Thúy Hiền! ❤️`;
-      /* ============================ */
 
       /* ---- LOAD IMAGES ---- */
       function loadImages() {
@@ -1249,7 +1142,6 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
           if (!IMAGES[i] || IMAGES[i].trim() === "") return;
           const img = new Image();
           img.src = IMAGES[i];
-          img.alt = `Ảnh Thúy Hiền ${i + 1}`;
           img.style.cssText =
             "width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;";
           img.onload = () => {
@@ -1263,10 +1155,12 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
       function createStars() {
         const bg = document.getElementById("starsBg");
         const frag = document.createDocumentFragment();
-        for (let i = 0; i < 150; i++) {
+        // Mobile giảm số sao xuống 1 nửa
+        const starCount = isMobile ? 60 : 120;
+        for (let i = 0; i < starCount; i++) {
           const s = document.createElement("div");
           s.className = "star";
-          const sz = Math.random() * 3 + 0.7;
+          const sz = Math.random() * 2.5 + 0.8;
           s.style.cssText = `width:${sz}px;height:${sz}px;left:${
             Math.random() * 100
           }%;top:${Math.random() * 100}%;--dur:${(
@@ -1280,7 +1174,7 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
 
       /* ---- SAKURA CANVAS ---- */
       const canvas = document.getElementById("sakuraCanvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: true });
       let W = (canvas.width = window.innerWidth);
       let H = (canvas.height = window.innerHeight);
       window.addEventListener("resize", () => {
@@ -1294,46 +1188,50 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
         "hsl(330, 90%, 75%)",
         "hsl(340, 85%, 80%)",
         "hsl(310, 80%, 78%)",
-        "hsl(5, 78%, 87%)",
-        "hsl(50, 90%, 70%)", // Thêm màu vàng cho rực rỡ
+        "hsl(50, 90%, 70%)",
       ];
+
+      // Mobile spawn ít hoa đào hơn
+      const spawnRate = isMobile ? 0.8 : 0.5;
 
       function mkPetal() {
         return {
           x: Math.random() * W,
           y: -20,
-          size: Math.random() * 15 + 6,
+          size: Math.random() * 12 + 6,
           vx: (Math.random() - 0.5) * 2,
           vy: Math.random() * 2 + 1,
           rot: Math.random() * Math.PI * 2,
           rs: (Math.random() - 0.5) * 0.05,
-          a: Math.random() * 0.6 + 0.4,
+          a: Math.random() * 0.5 + 0.5,
           color: PCOLS[Math.floor(Math.random() * PCOLS.length)],
         };
       }
-      function drawPetal(p) {
-        ctx.save();
-        ctx.globalAlpha = p.a;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.size * 0.4, p.size, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
+
       let lastT = 0;
       function animateSakura(t) {
         const dt = Math.min((t - lastT) / 16, 3);
         lastT = t;
         ctx.clearRect(0, 0, W, H);
-        if (sakuraOn && Math.random() > 0.5) petals.push(mkPetal());
+        if (sakuraOn && Math.random() > spawnRate) petals.push(mkPetal());
+
+        ctx.beginPath();
         for (let i = petals.length - 1; i >= 0; i--) {
           const p = petals[i];
-          p.x += (p.vx + Math.sin(p.y * 0.015) * 0.8) * dt;
+          p.x += (p.vx + Math.sin(p.y * 0.01) * 0.8) * dt;
           p.y += p.vy * dt;
           p.rot += p.rs * dt;
-          drawPetal(p);
+
+          ctx.save();
+          ctx.globalAlpha = p.a;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 0.4, p.size, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
           if (p.y > H + 20) petals.splice(i, 1);
         }
         requestAnimationFrame(animateSakura);
@@ -1354,98 +1252,92 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
           if (charIdx < LETTER.length) {
             div.innerHTML +=
               LETTER[charIdx++] === "\n" ? "<br>" : LETTER[charIdx - 1];
-            // Kéo scrollbar xuống khi gõ dòng mới
             div.parentElement.scrollTop = div.parentElement.scrollHeight;
-            setTimeout(type, 35);
+            setTimeout(type, 30);
           } else {
             div.className = "";
             document.getElementById("letterSig").style.opacity = "1";
-            spawnHearts(10);
+            spawnHearts();
           }
         }
         type();
       }
 
-      /* ---- PAGE TRANSITIONS ---- */
+      /* ---- FLOW & TRANSITIONS ---- */
       const bgMusic = document.getElementById("bgMusic");
-
       function openGift() {
         bgMusic.play().catch(() => {});
         sakuraOn = true;
-        const p1 = document.getElementById("page1"),
-          p2 = document.getElementById("page2");
-        p1.style.opacity = "0";
+        document.getElementById("page1").classList.add("page-hidden");
         setTimeout(() => {
-          p1.classList.add("page-gone");
+          document.getElementById("page1").classList.add("page-gone");
+          const p2 = document.getElementById("page2");
           p2.style.display = "flex";
-          p2.style.opacity = "1";
+          setTimeout(() => (p2.style.opacity = "1"), 50);
           startLoading();
-        }, 1200);
+        }, 800);
       }
 
       function startLoading() {
         const fill = document.getElementById("loadFill");
         let w = 0;
         const iv = setInterval(() => {
-          w += 1.5;
+          w += isMobile ? 3 : 1.5; // Load nhanh hơn xíu trên mobile
           fill.style.width = Math.min(w, 100) + "%";
           if (w >= 100) {
             clearInterval(iv);
-            setTimeout(goCountdown, 400);
+            setTimeout(goCountdown, 300);
           }
         }, 30);
       }
 
       function goCountdown() {
-        const p2 = document.getElementById("page2"),
-          p3 = document.getElementById("page3");
-        p2.style.opacity = "0";
+        document.getElementById("page2").classList.add("page-hidden");
         setTimeout(() => {
-          p2.classList.add("page-gone");
+          document.getElementById("page2").classList.add("page-gone");
+          const p3 = document.getElementById("page3");
           p3.style.display = "flex";
-          p3.style.opacity = "1";
+          setTimeout(() => (p3.style.opacity = "1"), 50);
           doCountdown();
-        }, 1100);
+        }, 800);
       }
 
       function doCountdown() {
         const el = document.getElementById("countNum");
         let n = 3;
-        spawnHearts(8);
+        spawnHearts();
         const iv = setInterval(() => {
           n--;
           if (n > 0) {
             el.textContent = n;
-            spawnHearts(8);
+            spawnHearts();
           } else {
             el.textContent = "🎉";
             clearInterval(iv);
-            setTimeout(goMain, 900);
+            setTimeout(goMain, 700);
           }
         }, 1000);
       }
 
       function goMain() {
-        const p3 = document.getElementById("page3"),
-          p4 = document.getElementById("page4");
-        p3.style.opacity = "0";
+        document.getElementById("page3").classList.add("page-hidden");
         setTimeout(() => {
-          p3.classList.add("page-gone");
+          document.getElementById("page3").classList.add("page-gone");
+          const p4 = document.getElementById("page4");
           p4.style.display = "block";
-          p4.style.opacity = "1";
+          setTimeout(() => (p4.style.opacity = "1"), 50);
           celebrate();
-        }, 1100);
+        }, 800);
       }
 
       function celebrate() {
         launchFireworks();
-        setTimeout(confettiBlast, 500);
-        setTimeout(() => spawnHearts(50), 1000);
+        setTimeout(confettiBlast, 400);
+        setTimeout(spawnHearts, 800);
       }
 
-      /* ---- INTERACTIONS ---- */
       function photoClick(card) {
-        spawnHearts(8);
+        spawnHearts();
       }
 
       let candlesLit = true;
@@ -1455,17 +1347,21 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
           msg.innerHTML =
             "🎉 Tuyệt vờiiii! Chúc mừng sinh nhật Thúy Hiền! 🥳<br><span style='font-size:0.8em; color:var(--pink-light)'>Ước điều gì thì cầu nguyện mau nha!</span>";
           candlesLit = false;
-          launchFireworks();
-          confettiBlast();
-          spawnHearts(60);
+          launchFireworks(true);
+          confettiBlast(true);
+          spawnHearts(true);
         } else {
           msg.textContent = "🕯️ Thổi 1 lần thôi má! Cháy hết nến rồi! 😂";
-          spawnHearts(5);
+          spawnHearts();
         }
       }
 
-      /* ---- EFFECTS ---- */
-      function launchFireworks() {
+      /* ===================================================
+         🚀 HIGH PERFORMANCE EFFECTS (SỬ DỤNG WEB ANIMATIONS API) 
+         Thay thế toàn bộ setInterval gây lag bằng GPU transform
+         =================================================== */
+
+      function launchFireworks(heavy = false) {
         const cols = [
           "#ff478e",
           "#ffd700",
@@ -1474,49 +1370,57 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
           "#00f5d4",
           "#7b2cbf",
           "#ff006e",
-          "#00bbf9",
         ];
-        for (let i = 0; i < 15; i++)
-          setTimeout(() => {
-            mkFirework(
-              Math.random() * W,
-              Math.random() * H * 0.7,
-              cols[Math.floor(Math.random() * cols.length)]
-            );
-          }, i * 200);
-      }
+        // Điện thoại nổ ít cụm pháo hơn
+        const bursts = isMobile ? (heavy ? 8 : 4) : heavy ? 15 : 8;
 
-      function mkFirework(x, y, color) {
-        for (let i = 0; i < 60; i++) {
-          const p = document.createElement("div");
-          p.className = "firework-p";
-          const sz = Math.random() * 7 + 3;
-          p.style.cssText = `width:${sz}px;height:${sz}px;left:${x}px;top:${y}px;background:${color};box-shadow:0 0 8px ${color}`;
-          document.body.appendChild(p);
-          const angle = (Math.PI * 2 * i) / 60,
-            vel = Math.random() * 180 + 80;
-          const vx = Math.cos(angle) * vel,
-            vy = Math.sin(angle) * vel;
-          let px = x,
-            py = y,
-            op = 1;
-          const iv = setInterval(() => {
-            px += vx * 0.02;
-            py += vy * 0.02 + 0.45; // Trọng lực mạnh hơn xíu
-            op -= 0.015;
-            p.style.left = px + "px";
-            p.style.top = py + "px";
-            p.style.opacity = op;
-            if (op <= 0) {
-              clearInterval(iv);
-              p.remove();
-            }
-          }, 16);
+        for (let i = 0; i < bursts; i++) {
+          setTimeout(() => {
+            const x = Math.random() * W;
+            const y = Math.random() * (H * 0.6) + H * 0.1;
+            const color = cols[Math.floor(Math.random() * cols.length)];
+            mkFireworkAPI(x, y, color);
+          }, i * 250);
         }
       }
 
-      function spawnHearts(n = 25) {
-        // Trộn lẫn các icon trái tim, y tế và mặt chửi thề
+      function mkFireworkAPI(x, y, color) {
+        // Điện thoại giảm số hạt trong 1 cụm pháo
+        const rays = isMobile ? 35 : 60;
+        for (let i = 0; i < rays; i++) {
+          const p = document.createElement("div");
+          p.className = "particle-base";
+          const sz = Math.random() * 5 + 3;
+          p.style.cssText = `width:${sz}px;height:${sz}px;background:${color};border-radius:50%;left:${x}px;top:${y}px;`;
+          document.body.appendChild(p);
+
+          const angle = (Math.PI * 2 * i) / rays;
+          const vel = Math.random() * (isMobile ? 120 : 180) + 60;
+          const dx = Math.cos(angle) * vel;
+          // Tạo độ rủ cho pháo hoa (trọng lực)
+          const dy = Math.sin(angle) * vel + 60;
+
+          // Web Animations API: Xử lý 100% bằng GPU
+          const animation = p.animate(
+            [
+              { transform: `translate3d(0, 0, 0) scale(1)`, opacity: 1 },
+              {
+                transform: `translate3d(${dx}px, ${dy}px, 0) scale(0)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: Math.random() * 500 + 1000,
+              easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+              fill: "forwards",
+            }
+          );
+
+          animation.onfinish = () => p.remove();
+        }
+      }
+
+      function spawnHearts(heavy = false) {
         const pool = [
           "❤️",
           "💕",
@@ -1529,20 +1433,55 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
           "🎀",
           "💍",
         ];
-        for (let i = 0; i < n; i++)
+        const count = isMobile ? (heavy ? 20 : 8) : heavy ? 40 : 15;
+
+        for (let i = 0; i < count; i++) {
           setTimeout(() => {
             const el = document.createElement("div");
-            el.className = "heart-p";
+            el.className = "particle-base";
             el.textContent = pool[Math.floor(Math.random() * pool.length)];
-            el.style.cssText = `left:${
-              Math.random() * 100
-            }%;bottom:-60px;font-size:${Math.random() * 2.5 + 1.5}em`;
+            const startX = Math.random() * W;
+            el.style.cssText = `left:${startX}px; bottom: -50px; font-size:${
+              Math.random() * 2 + 1.5
+            }em;`;
             document.body.appendChild(el);
-            setTimeout(() => el.remove(), 4500);
-          }, i * 60);
+
+            const dx = (Math.random() - 0.5) * 200;
+            const dy = -H - 100;
+
+            const animation = el.animate(
+              [
+                {
+                  transform: `translate3d(0, 0, 0) rotate(0deg) scale(0.5)`,
+                  opacity: 0,
+                },
+                {
+                  transform: `translate3d(${dx * 0.2}px, ${
+                    dy * 0.2
+                  }px, 0) rotate(15deg) scale(1.2)`,
+                  opacity: 1,
+                  offset: 0.1,
+                },
+                {
+                  transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${
+                    Math.random() * 360
+                  }deg) scale(1)`,
+                  opacity: 0,
+                },
+              ],
+              {
+                duration: Math.random() * 2000 + 3000,
+                easing: "linear",
+                fill: "forwards",
+              }
+            );
+
+            animation.onfinish = () => el.remove();
+          }, i * (isMobile ? 80 : 50));
+        }
       }
 
-      function confettiBlast() {
+      function confettiBlast(heavy = false) {
         const cols = [
           "#ff478e",
           "#ffd700",
@@ -1553,41 +1492,48 @@ Sinh nhật vui vẻ, ăn mau chóng béo (mà béo vừa thôi)! Mãi xinh đ�
           "#ff006e",
           "#fff",
         ];
-        const shapes = ["●", "■", "▲", "★", "♦", "♥"];
-        for (let i = 0; i < 250; i++)
+        const shapes = ["●", "■", "▲", "★", "♦"];
+        const count = isMobile ? (heavy ? 100 : 50) : heavy ? 250 : 100;
+
+        for (let i = 0; i < count; i++) {
           setTimeout(() => {
             const el = document.createElement("div");
-            el.className = "confetti-p";
+            el.className = "particle-base";
             el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            const startX = Math.random() * W;
             el.style.cssText = `color:${
               cols[Math.floor(Math.random() * cols.length)]
-            };left:${Math.random() * 100}%;top:-20px;font-size:${
+            }; left:${startX}px; top: -20px; font-size:${
               Math.random() * 1.5 + 0.8
-            }em; filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));`;
+            }em;`;
             document.body.appendChild(el);
-            let y = -20,
-              x = parseFloat(el.style.left),
-              r = 0;
-            const sp = Math.random() * 4 + 2.5,
-              dr = (Math.random() - 0.5) * 2.5;
-            const iv = setInterval(() => {
-              y += sp;
-              x += dr * 0.5;
-              r += 12;
-              el.style.top = y + "px";
-              el.style.left = x + "%";
-              el.style.transform = `rotate(${r}deg)`;
-              if (y > window.innerHeight + 10) {
-                clearInterval(iv);
-                el.remove();
+
+            const dx = (Math.random() - 0.5) * 300;
+            const dy = H + 50;
+
+            const animation = el.animate(
+              [
+                { transform: `translate3d(0, 0, 0) rotate(0deg)` },
+                {
+                  transform: `translate3d(${dx}px, ${dy}px, 0) rotate(${
+                    Math.random() * 720
+                  }deg)`,
+                },
+              ],
+              {
+                duration: Math.random() * 2000 + 2000,
+                easing: "linear",
+                fill: "forwards",
               }
-            }, 16);
-          }, i * 6);
+            );
+
+            animation.onfinish = () => el.remove();
+          }, i * (isMobile ? 12 : 5));
+        }
       }
 
       /* ---- INIT ---- */
       window.addEventListener("DOMContentLoaded", () => {
-        // Áp dụng link nhạc từ config nếu có
         const audioEl = document.getElementById("bgMusic");
         if (MUSIC_URL && MUSIC_URL.trim() !== "") {
           audioEl.src = MUSIC_URL;
